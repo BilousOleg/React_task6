@@ -4,7 +4,7 @@ import classNames from 'classnames';
 function Input({ name, max, classes, ...restProps }) {
   return (
     <Field name={name}>
-      {({ field, form, meta }) => {
+      {({ field, meta }) => {
         const inputClassNames = classNames(classes.input, {
           [classes.valid]: !meta.error && meta.touched,
           [classes.invalid]: meta.error && meta.touched,

@@ -3,7 +3,7 @@ import { Field } from 'formik';
 function Checkbox({ name, classes, children, ...restProps }) {
   return (
     <Field name={name}>
-      {({ field, form, meta }) => {
+      {({ field, meta }) => {
         return (
           <label className={classes.label}>
             <input
