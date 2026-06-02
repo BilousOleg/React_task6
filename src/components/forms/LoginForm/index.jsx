@@ -1,6 +1,5 @@
 import { ErrorMessage, Field, Form, Formik } from 'formik';
 import { LOGIN_VALIDATION_SCHEMA } from '../../../utils/validation/validationSchemas';
-import Input from '../Input';
 import styles from './../Form.module.sass';
 
 function LoginForm() {
