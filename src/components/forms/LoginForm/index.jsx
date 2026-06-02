@@ -1,15 +1,7 @@
-import { Form, Formik } from 'formik';
+import { ErrorMessage, Field, Form, Formik } from 'formik';
 import { LOGIN_VALIDATION_SCHEMA } from '../../../utils/validation/validationSchemas';
 import Input from '../Input';
 import styles from './../Form.module.sass';
-
-const classes = {
-  label: styles.inputLabel,
-  error: styles.error,
-  input: styles.input,
-  valid: styles.valid,
-  invalid: styles.invalid,
-};
 
 function LoginForm() {
   const initialValues = { email: '', password: '' };
@@ -27,20 +19,31 @@ function LoginForm() {
       validationSchema={LOGIN_VALIDATION_SCHEMA}
     >
       <Form className={styles.form}>
-        <Input
-          name="email"
-          type="email"
-          placeholder="example@gmail.com"
-          max={32}
-          classes={classes}
-        />
-        <Input
-          name="password"
-          type="password"
-          placeholder="Your password"
-          max={32}
-          classes={classes}
-        />
+        <label className={styles.inputLabel}>
+          <Field
+            name="email"
+            type="email"
+            placeholder="example@gmail.com"
+            max={32}
+            className={styles.input}
+          />
+          <ErrorMessage name="email">
+            {(msg) => <span className={styles.error}>{msg}</span>}
+          </ErrorMessage>
+        </label>
+
+        <label className={styles.inputLabel}>
+          <Field
+            name="password"
+            type="password"
+            placeholder="Your password"
+            max={32}
+            className={styles.input}
+          />
+          <ErrorMessage name="password">
+            {(msg) => <span className={styles.error}>{msg}</span>}
+          </ErrorMessage>
+        </label>
         <button type="submit" className={styles.submitBtn}>
           LOGIN
         </button>

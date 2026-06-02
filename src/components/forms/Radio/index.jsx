@@ -10,7 +10,6 @@ function Radio({ name, value, classes, children, ...restProps }) {
             {...field}
             type="radio"
             value={value}
-            // Контроль стану checked
             checked={field.value === value}
           />
           {children}
