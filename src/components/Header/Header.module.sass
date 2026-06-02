@@ -1,0 +1,19 @@
+@use './../../assets/_colors' as c
+
+.header
+  display: flex
+  justify-content: space-between
+  align-items: center
+  padding: 1.5rem 0
+  h1
+    font-size: 1.25rem
+  .navLink
+    padding: 0.5rem 0.75rem
+    font-weight: bold
+    border: 1px solid c.$main-text-color
+    border-radius: 0.25rem
+    background-color: c.$main-bg-color
+    &:hover
+      filter: grayscale(0.35)
+    &:active
+      filter: none

@@ -1,10 +1,16 @@
 import RegistrationForm from '../../components/forms/RegistrationForm';
+import styles from './RegistrationPage.module.sass';
 
 function RegistrationPage() {
   return (
     <>
-      <h2>Create an account</h2>
-      <p>We always keep your name and email address private.</p>
+      <div className={styles.infoWrapper}>
+        <h2 className={styles.registerHeading}>Create an account</h2>
+        <p className={styles.registerInfo}>
+          We always keep your name and email address private.
+        </p>
+      </div>
+
       <RegistrationForm />
     </>
   );

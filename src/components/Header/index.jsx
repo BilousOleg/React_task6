@@ -1,5 +1,6 @@
 import { NavLink, useLocation } from 'react-router-dom';
 import CONSTANTS from '../../constants';
+import styles from './Header.module.sass';
 
 const {
   ROUTES: { LOGIN, REGISTER },
@@ -8,14 +9,13 @@ const {
 function Header() {
   const { pathname } = useLocation();
 
-  // Для випадку з двома варіантами кр
   const isLoginPage = pathname === LOGIN;
 
   return (
-    <header>
+    <header className={styles.header}>
       <h1>squadhelp</h1>
-      <NavLink to={isLoginPage ? REGISTER : LOGIN}>
-        {isLoginPage ? 'Register' : 'Login'}
+      <NavLink to={isLoginPage ? REGISTER : LOGIN} className={styles.navLink}>
+        {isLoginPage ? 'Signup' : 'Login'}
       </NavLink>
     </header>
   );

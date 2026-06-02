@@ -1,11 +1,11 @@
 import { Field } from 'formik';
 
-function Checkbox({ name, children, ...restProps }) {
+function Checkbox({ name, classes, children, ...restProps }) {
   return (
     <Field name={name}>
       {({ field, form, meta }) => {
         return (
-          <label>
+          <label className={classes.label}>
             <input
               {...restProps}
               {...field}
@@ -13,8 +13,10 @@ function Checkbox({ name, children, ...restProps }) {
               // Контроль стану checked
               checked={field.value}
             />
-            {meta.error && meta.touched && <span>{meta.error}</span>}
             {children}
+            {meta.error && meta.touched && (
+              <span className={classes.error}>{meta.error}</span>
+            )}
           </label>
         );
       }}

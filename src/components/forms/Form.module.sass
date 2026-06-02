@@ -1,0 +1,85 @@
+@use './../../assets/_colors' as c
+  
+%form-block
+  width: 100%
+  padding: 1rem
+  font: inherit
+  border-radius: 0.25rem
+  
+.form
+  display: flex
+  flex-direction: column
+  align-items: center
+  max-width: 500px
+  width: 100%
+
+  .formGroup
+    display: flex
+    gap: 2rem
+    width: 100%
+    @media screen and (max-width: 550px) 
+      display: block
+
+  .inputLabel
+    position: relative
+    display: flex
+    flex-direction: column
+    justify-content: space-between
+    align-items: baseline
+    margin-bottom: 3.75rem
+    width: 100%
+
+  .error
+    position: absolute
+    top: 125%
+    right: 0
+    width: 100%
+    padding: 0.5rem
+    font-size: 0.85rem
+    text-align: center
+    border: 1px solid c.$invalid-color
+  
+  .input
+    @extend %form-block
+    border: none
+    outline: 1px solid black
+
+  .valid
+    outline: 2px solid c.$valid-color
+
+  .invalid
+    outline: 2px solid c.$invalid-color
+
+  .radioGroup
+    width: 100%
+    margin-top: 0.5rem
+  
+  .radioLabel
+    display: flex 
+    align-items: baseline
+    gap: 1rem
+    width: 100%
+    padding: 0.5rem
+    border: 1px solid c.$main-text-color
+    user-select: none
+    h4
+      font-size: 1.25rem
+    span
+      font-size: 0.75rem
+    & + .radioLabel
+      margin: 1rem 0
+
+  .checkboxLabel
+    position: relative
+    margin-bottom: 2.8rem
+    a
+     text-decoration: underline
+
+  .submitBtn
+    @extend %form-block
+    border: none
+    color: inherit
+    background-color: c.$submit-color
+    cursor: pointer
+    &:hover
+      filter: grayscale(0.3)

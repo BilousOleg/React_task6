@@ -1,10 +1,10 @@
 import { Field } from 'formik';
 
-function Radio({ name, value, children, ...restProps }) {
+function Radio({ name, value, classes, children, ...restProps }) {
   return (
     <Field name={name}>
       {({ field }) => (
-        <label>
+        <label className={classes.label}>
           <input
             {...restProps}
             {...field}
