@@ -1,5 +1,36 @@
+import {
+  Navigate,
+  Route,
+  BrowserRouter as Router,
+  Routes,
+} from 'react-router-dom';
+import Header from './components/Header';
+import RegistrationPage from './pages/RegistrationPage';
+import LoginPage from './pages/LoginPage';
+import NotFound from './pages/NotFound';
+import styles from './App.module.sass';
+import CONSTANTS from './constants';
+
+const {
+  ROUTES: { LOGIN, REGISTER },
+} = CONSTANTS;
+
 function App() {
-  return <div>App</div>;
+  return (
+    <Router>
+      <div className={styles.appWrapper}>
+        <Header />
+        <main className={styles.main}>
+          <Routes>
+            <Route index path="/" element={<Navigate to={REGISTER} />} />
+            <Route path={REGISTER} element={<RegistrationPage />} />
+            <Route path={LOGIN} element={<LoginPage />} />
+            <Route path="*" element={<NotFound />} />
+          </Routes>
+        </main>
+      </div>
+    </Router>
+  );
 }
 
 export default App;
